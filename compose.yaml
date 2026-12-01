@@ -1,0 +1,55 @@
+services:
+  php:
+    build: .
+    container_name: example-app
+    ports:
+      - "8080:80"
+    volumes:
+      - ./example-app:/var/www/html
+    networks:
+      - web
+
+  mysql:
+    image: mysql:9.0
+    container_name: database
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in ".env.local"}
+      MYSQL_DATABASE: library
+      MYSQL_USER: user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in ".env.local"}
+    volumes:
+      - database_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - web
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: Crud-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8081:80"   # Interface phpMyAdmin : http://localhost:8081
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in ".env.local"}
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - web
+
+
+volumes:
+  database_data:
+
+networks:
+  web:
