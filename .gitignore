@@ -1,6 +1,16 @@
 *.log
 .DS_Store
 .env
+*.local
+*.env
+.env.local
+*.env.local
+.env*.local
+.ini
+*.ini
+.env.example
+*.env.example
+.env*.example
 .env.backup
 .env.production
 .phpactor.json
