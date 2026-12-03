@@ -1,16 +1,18 @@
 <?php include_once 'db.php'; 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
+    
     ['title' => $title, 'author' => $author, 'year' => $year, 'genre' => $genre] = $_POST;
 
     $stmt = $pdo->prepare("INSERT INTO books (title, author, published_year, genre) VALUES (?, ?, ?, ?)");
 
     $stmt->execute([$title, $author, $year, $genre]);
 
-    header( header: 'Location: index.php');
+    header('Location: index.php');
+
     exit;
 }
+
 ?>
 
 <!doctype html>
@@ -48,12 +50,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </body>
 </html>
 
-<!--    /*  $title = $_POST['title'];
-    $author = $_POST['author'];
-    $year = $_POST['year'];
-    $genre = $_POST['genre'];
-    print_r($_POST);
-    ['title' => $title, 'author' => $author, 'year' => $year, 'genre' => $genre] = $_POST;
-
-    var_dump($title); die;
-    }*/ -->
