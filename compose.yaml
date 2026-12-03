@@ -6,6 +6,12 @@ services:
             - '8080:80'
         volumes:
             - './example-app:/var/www/html'
+            - /var/www/html/vendor
+        env_file:
+            - .env
+        depends_on:
+            mysql:
+                condition: service_healthy
         networks:
             - web
     mysql:
@@ -16,7 +22,7 @@ services:
         environment:
             MYSQL_ROOT_PASSWORD: '${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD in .env}'
             MYSQL_DATABASE: library
-            MYSQL_USER: user
+            MYSQL_USER: '${MYSQL_USERNAME:?set MYSQL_USERNAME in .env}'
             MYSQL_PASSWORD: '${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}'
         volumes:
             - 'database_data:/var/lib/mysql'
