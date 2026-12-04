@@ -38,7 +38,7 @@ Thumbs.db
 
 #base de données
 /database/database.sqlite
-/mysql
+/docker/mysql
 db.php
 
 # dossier à ne pas commit
