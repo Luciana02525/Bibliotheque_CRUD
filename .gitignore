@@ -36,6 +36,11 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 
+#base de données
+/database/database.sqlite
+/mysql
+db.php
+
 # dossier à ne pas commit
 /website/vendor/
 /website/.env.local
