@@ -11,6 +11,7 @@
 .env.example
 *.env.example
 .env*.example
+*.env.encrypted
 .env.backup
 .env.production
 .phpactor.json
@@ -37,10 +38,9 @@ Homestead.yaml
 Thumbs.db
 
 #base de données
-/database/database.sqlite
+/database/
 /docker/mysql
 db.php
 
 # dossier à ne pas commit
-/website/vendor/
-/website/.env.local
+/example-app/vendor/
